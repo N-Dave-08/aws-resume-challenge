@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ian Dave Cruz — Resume</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+  
+  <style>
+    :root{
+      --ink: #0f172a;        /* slate-900 */
+      --sub: #334155;        /* slate-700 */
+      --muted: #64748b;      /* slate-500 */
+      --light-muted: #94a3b8; /* slate-400 */
+      --line: #e2e8f0;       /* slate-200 */
+      --bg-subtle: #f8fafc;  /* slate-50 */
+      --pill: #0ea5e9;       /* sky-500 */
+      --pill-hover: #0284c7; /* sky-600 */
+      --accent: #10b981;     /* emerald-500 */
+      --accent-light: #d1fae5; /* emerald-100 */
+      --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    }
+    
+    html{
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+    
+    *,*:before,*:after{
+      box-sizing: inherit;
+    }
+    
+    html,body{
+      height: 100%;
+    }
+    
+    body{
+      margin: 0; 
+      color: var(--ink); 
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      font: 15px/1.6 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      -webkit-print-color-adjust: exact; 
+      print-color-adjust: exact;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    
+    /* Import Inter font */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    .page{
+      max-width: 900px; 
+      margin: 40px auto; 
+      padding: 0 28px 64px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--pill), var(--accent));
+    }
+    
+    header{
+      display: grid; 
+      grid-template-columns: 1fr auto; 
+      gap: 20px; 
+      align-items: flex-end; 
+      padding: 32px 0 24px;
+      border-bottom: 2px solid var(--line);
+      position: relative;
+    }
+    
+    h1{
+      margin: 0; 
+      font-size: 42px; 
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      background: linear-gradient(135deg, var(--ink), var(--sub));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+    
+    .subtitle{
+      color: var(--sub); 
+      font-weight: 500; 
+      margin-top: 8px;
+      font-size: 16px;
+    }
+    
+    .subtitle em {
+      color: var(--accent);
+      font-style: normal;
+      font-weight: 600;
+    }
+    
+    .contact{
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 12px 20px; 
+      justify-content: flex-end; 
+      align-items: center;
+    }
+    
+    .contact a, .contact span{
+      color: var(--sub); 
+      text-decoration: none; 
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .contact a:hover{
+      background: var(--pill);
+      color: white;
+      border-color: var(--pill);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow);
+    }
+
+    .section{
+      padding: 28px 0 0;
+      animation: fadeInUp 0.6s ease-out;
+    }
+    
+    .section + .section{
+      border-top: 1px solid var(--line);
+    } 
+    
+    .section h2{
+      font-size: 16px; 
+      letter-spacing: 0.1em; 
+      color: var(--pill); 
+      margin: 0 0 20px; 
+      text-transform: uppercase;
+      font-weight: 700;
+      position: relative;
+      padding-left: 20px;
+    }
+    
+    .section h2::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 12px;
+      height: 12px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .edu-grid{
+      display: grid; 
+      grid-template-columns: 1fr auto; 
+      gap: 12px 20px;
+      background: var(--bg-subtle);
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+    }
+    
+    .edu-grid .where{
+      font-weight: 600;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    
+    .edu-grid .meta{
+      color: var(--muted);
+      font-weight: 500;
+    } 
+
+    .role{
+      display: grid; 
+      grid-template-columns: 1fr auto; 
+      gap: 8px 20px;
+      background: var(--bg-subtle);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--pill);
+      transition: all 0.2s ease;
+    }
+    
+    .role:hover {
+      background: white;
+      box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+    
+    .role .org{
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    
+    .role .loc{
+      color: var(--muted);
+      font-weight: 500;
+    } 
+    
+    .role .when{
+      color: var(--muted);
+      font-weight: 500;
+      background: var(--accent-light);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      white-space: nowrap;
+    } 
+
+    ul{
+      margin: 12px 0 0 20px; 
+      padding: 0;
+    }
+    
+    li{
+      margin: 8px 0;
+      position: relative;
+    }
+    
+    li::marker {
+      color: var(--accent);
+    }
+
+    .projects .project{
+      margin-bottom: 24px;
+      background: var(--bg-subtle);
+      padding: 20px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+      transition: all 0.2s ease;
+    }
+    
+    .projects .project:hover {
+      background: white;
+      box-shadow: var(--shadow);
+      transform: translateY(-1px);
+    }
+    
+    .project .title{
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    
+    .project code {
+      background: var(--accent-light);
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .skills{
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+      gap: 20px;
+    }
+    
+    .skill-block{
+      background: var(--bg-subtle);
+      padding: 20px;
+      border-radius: 12px;
+      border-top: 4px solid var(--pill);
+      transition: all 0.2s ease;
+    }
+    
+    .skill-block:hover {
+      background: white;
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+    
+    .skill-block h3{
+      margin: 0 0 12px; 
+      font-size: 15px; 
+      color: var(--ink);
+      font-weight: 600;
+    } 
+    
+    .pillrow{
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 8px;
+    }
+    
+    .pill{
+      border: 1px solid var(--line); 
+      background: white;
+      padding: 6px 12px; 
+      border-radius: 20px; 
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sub);
+      transition: all 0.2s ease;
+      cursor: default;
+    }
+    
+    .pill:hover {
+      background: var(--pill);
+      color: white;
+      border-color: var(--pill);
+      transform: translateY(-1px);
+    }
+
+    .certs{
+      columns: 2; 
+      column-gap: 24px;
+      background: var(--bg-subtle);
+      padding: 20px;
+      border-radius: 12px;
+    }
+    
+    .certs li{
+      break-inside: avoid;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    /* View counter styles */
+    .view-counter{
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, var(--pill), var(--pill-hover));
+      color: white;
+      padding: 12px 16px;
+      border-radius: 25px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      animation: slideInUp 0.5s ease-out;
+    }
+    
+    .view-counter:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 10px 10px -5px rgb(0 0 0 / 0.04);
+    }
+    
+    .view-counter .icon{
+      font-size: 16px;
+      animation: pulse 2s infinite;
+    }
+    
+    .view-counter .count{
+      font-weight: 700;
+    }
+    
+    .view-counter.loading{
+      opacity: 0.8;
+    }
+    
+    .view-counter.loading .icon {
+      animation: spin 1s linear infinite;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(100px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.7;
+      }
+    }
+    
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Print styles */
+    @media print{
+      body {
+        background: white;
+      }
+      .page{
+        margin: 0.5in auto; 
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+      }
+      .page::before {
+        display: none;
+      }
+      header{
+        border-bottom: 1px solid var(--line);
+      } 
+      a{
+        color: inherit; 
+        text-decoration: none;
+      }
+      .view-counter{
+        display: none;
+      }
+      .section, .role, .project, .skill-block {
+        break-inside: avoid;
+      }
+    }
+
+    /* Small screens */
+    @media (max-width: 700px){
+      .page {
+        margin: 20px;
+        padding: 0 20px 40px;
+        border-radius: 12px;
+      }
+      
+      header{
+        grid-template-columns: 1fr; 
+        gap: 16px;
+        padding: 24px 0 20px;
+      }
+      
+      h1 {
+        font-size: 32px;
+      }
+      
+      .contact{
+        justify-content: flex-start;
+        gap: 8px 12px;
+      }
+      
+      .contact a, .contact span {
+        font-size: 13px;
+        padding: 5px 10px;
+      }
+      
+      .skills{
+        grid-template-columns: 1fr;
+      }
+      
+      .certs{
+        columns: 1;
+      }
+      
+      .view-counter{
+        bottom: 16px;
+        right: 16px;
+        font-size: 12px;
+        padding: 10px 14px;
+      }
+      
+      .edu-grid, .role {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      
+      .role .when {
+        justify-self: start;
+      }
+    }
+    
+    /* Extra small screens */
+    @media (max-width: 480px) {
+      .page {
+        margin: 10px;
+        padding: 0 16px 32px;
+      }
+      
+      h1 {
+        font-size: 28px;
+      }
+      
+      .section {
+        padding: 20px 0 0;
+      }
+      
+      .section h2 {
+        font-size: 14px;
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page" aria-label="Resume of Ian Dave Cruz">
+    <header>
+      <div>
+        <h1>Ian Dave Cruz</h1>
+        <div class="subtitle">Bachelor of Science in Information Systems – <em>Cum Laude</em></div>
+      </div>
+      <div class="contact">
+        <span>📍 Malolos, Bulacan 3000</span>
+        <a href="tel:+639086687975">📱 +63 908 668 7975</a>
+        <a href="mailto:cdave.dev@gmail.com">✉️ cdave.dev@gmail.com</a>
+        <a href="#" aria-label="LinkedIn profile">💼 LinkedIn</a>
+        <a href="https://cdave.dev" aria-label="Portfolio">🌐 cdave.dev</a>
+      </div>
+    </header>
+
+    <!-- EDUCATION -->
+    <section class="section" aria-labelledby="edu">
+      <h2 id="edu">Education</h2>
+      <div class="edu-grid">
+        <div>
+          <div class="where">Bulacan Polytechnic College — Malolos, Bulacan</div>
+          <div class="meta">Consistent Dean's Lister (2021–2025)</div>
+          <ul>
+            <li>Capstone: <strong>The Development of Automated Web‑Based General Service Office for Institutions</strong></li>
+          </ul>
+        </div>
+        <div class="meta">Graduated: June 2025</div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" aria-labelledby="exp">
+      <h2 id="exp">Experience</h2>
+      <div class="role">
+        <div>
+          <div class="org">Web Developer Intern — Hacktiv Colab Inc</div>
+          <div class="loc">Makati, Metro Manila</div>
+        </div>
+        <div class="when">Sep 2, 2024 – Nov 27, 2024</div>
+      </div>
+      <ul>
+        <li>Collaborated with senior developers to enhance web applications, utilizing Next.js and Microsoft SQL Server for backend management.</li>
+        <li>Implemented version control and collaborative workflows using GitHub, ensuring efficient project management and code quality.</li>
+        <li>Developed and optimized dynamic web features with Next.js and React.js, improving user experience and engagement.</li>
+      </ul>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section projects" aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+
+      <div class="project">
+        <div class="title">PGSO Request Management System (Frontend)</div>
+        <ul>
+          <li>Designed and developed the frontend using Next.js and Tailwind CSS, streamlining internal request workflows across multiple department roles.</li>
+          <li>Implemented state management with Zustand for role‑based dashboards and seamless UI interactions.</li>
+          <li>Built a clickable prototype to visualize core features and align design with user and stakeholder requirements.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="title">E‑commerce ETL Pipeline</div>
+        <ul>
+          <li>Engineered a three‑phase ETL pipeline with Python, Pandas, and SQLAlchemy to load CSV data into MySQL with robust error handling and logging.</li>
+          <li>Added validation for emails, business rules (positive amounts, date ranges), and referential integrity; invalid records are isolated to keep data quality high.</li>
+          <li>Created JSON‑based configuration, automatic table creation, backups, and comprehensive tests (<code>pytest</code>) covering file and DB operations.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="title">Automatic File Organizer</div>
+        <ul>
+          <li>Built a real‑time file organization tool in Python using <code>watchdog</code> to auto‑categorize files across 11 types with duplicate handling and logging.</li>
+          <li>Implemented an event‑driven architecture with <code>FileSystemEventHandler</code> and <code>Observer</code> for reliable background processing and safe I/O.</li>
+          <li>Packaged cross‑platform automation via Task Scheduler scripts and a PyInstaller build to run at startup without manual intervention.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" aria-labelledby="skills">
+      <h2 id="skills">Technical Skills</h2>
+      <div class="skills">
+        <div class="skill-block">
+          <h3>Programming Languages</h3>
+          <div class="pillrow">
+            <span class="pill">SQL</span>
+            <span class="pill">HTML5</span>
+            <span class="pill">CSS3</span>
+            <span class="pill">JavaScript</span>
+            <span class="pill">TypeScript</span>
+            <span class="pill">PHP</span>
+            <span class="pill">C#</span>
+            <span class="pill">Python</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>Frameworks</h3>
+          <div class="pillrow">
+            <span class="pill">Bootstrap</span>
+            <span class="pill">Tailwind CSS</span>
+            <span class="pill">Next.js</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>Libraries</h3>
+          <div class="pillrow">
+            <span class="pill">React.js</span>
+            <span class="pill">Zustand</span>
+          </div>
+        </div>
+        <div class="skill-block">
+          <h3>Tools & Others</h3>
+          <div class="pillrow">
+            <span class="pill">Git</span>
+            <span class="pill">Adobe Photoshop</span>
+            <span class="pill">Figma</span>
+            <span class="pill">Microsoft SQL Server</span>
+            <span class="pill">MySQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section class="section" aria-labelledby="certs">
+      <h2 id="certs">Certifications</h2>
+      <ul class="certs">
+        <li>C# Coding Intermediate: C# Classes, Methods and OOP — Udemy (July 2024)</li>
+        <li>HTML and CSS from Beginning to Advanced — Udemy (July 2024)</li>
+        <li>React.js for Ecommerce — Udemy (July 2024)</li>
+        <li>DICT‑WD001 Principles of Web Development and Introduction to HTML — DICT (July 2024)</li>
+        <li>DICT‑WD002 Using HTML and CSS to Design a Website — DICT (July 2024)</li>
+        <li>DICT‑WD003 Basic JavaScript for Web Development — DICT (July 2024)</li>
+        <li>DICT‑ICT018 Basic Level of Software Engineering — DICT (August 2024)</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- View Counter -->
+  <div class="view-counter" id="viewCounter">
+    <span class="icon">👁️</span>
+    <span class="count">Loading...</span>
+  </div>
+
+  <script>
+    // View counter functionality
+    async function fetchViewCount() {
+      const viewCounter = document.getElementById('viewCounter');
+      const countElement = viewCounter.querySelector('.count');
+      
+      try {
+        // Add loading state
+        viewCounter.classList.add('loading');
+        countElement.textContent = 'Loading...';
+        
+        // Fetch from your Lambda function URL
+        const response = await fetch('https://mmobzl3vsrbpdg6esxdzselly40phlyk.lambda-url.us-east-2.on.aws/');
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        const viewCount = Math.round(data.views); // Convert float to integer
+        
+        // Update the display with animation
+        countElement.textContent = `${viewCount.toLocaleString()} views`;
+        
+        // Remove loading state
+        viewCounter.classList.remove('loading');
+        
+        console.log('View count updated:', viewCount);
+        
+      } catch (error) {
+        console.error('Error fetching view count:', error);
+        countElement.textContent = 'Error loading';
+        viewCounter.classList.remove('loading');
+      }
+    }
+
+    // Fetch view count when page loads
+    document.addEventListener('DOMContentLoaded', () => {
+      // Add staggered animation to sections
+      const sections = document.querySelectorAll('.section');
+      sections.forEach((section, index) => {
+        section.style.animationDelay = `${index * 0.1}s`;
+      });
+      
+      // Fetch view count
+      fetchViewCount();
+    });
+    
+    // Refresh view count every 30 seconds (optional)
+    setInterval(fetchViewCount, 30000);
+  </script>
+</body>
+</html>
